@@ -14,7 +14,7 @@ function wrap(ctx,text,width){let result=[],line='';for(const word of String(tex
 function render(canvas,s){const p=PLACEMENTS.find(p=>p.id===s.placement);if(!p)throw Error('Unknown placement');canvas.width=p.w;canvas.height=p.h;const ctx=canvas.getContext('2d');const t=THEMES[s.theme]||THEMES.night;const w=p.w,h=p.h,wide=p.id==='wide',portrait=p.id==='portrait',margin=wide?48:70;const safe={x:margin,y:margin,w:w-2*margin,h:h-2*margin};const boxes=[];const add=(name,x,y,bw,bh,fontSize,kind='text')=>boxes.push({name,x,y,w:bw,h:bh,fontSize,kind});
 ctx.fillStyle=t.bg;ctx.fillRect(0,0,w,h);
 // Original graphic motif: flow lines and abstract approval card.
-const gx=wide?795:portrait?575:610,gy=wide?130:portrait?755:580,gw=wide?355:portrait?430:405,gh=wide?340:portrait?400:315;
+const gx=wide?795:portrait?575:610,gy=wide?130:portrait?755:580,gw=wide?355:portrait?430:395,gh=wide?340:portrait?400:315;
 ctx.strokeStyle=t.line;ctx.lineWidth=3;ctx.globalAlpha=.45;for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(gx-28-i*17,gy+42+i*29);ctx.lineTo(gx+gw-24,gy+42+i*29);ctx.stroke();}ctx.globalAlpha=1;
 rect(ctx,gx,gy,gw,gh,24,t.card);add('illustration',gx,gy,gw,gh,0,'decor');
 ctx.fillStyle=t.muted;ctx.font='bold 19px Arial';ctx.textBaseline='top';ctx.fillText('ILLUSTRATIVE WORKFLOW',gx+24,gy+23);
@@ -42,3 +42,4 @@ function release(run,reports){if(run.stage!=='review')throw Error('Release gate 
 function manifest(run,reports){if(run.stage!=='released')throw Error('Approve release first');return clone({renderer:VERSION,mode:'independent studio / fictional or user-supplied brief',brief:run.brief,concepts:run.concepts,selected:run.selected,approvals:run.approvals,assets:run.assets,qa:reports,revisions:run.revisions,events:run.events});}
 return {VERSION,PLACEMENTS,DEFAULT,THEMES,validateBrief,concepts,makeSpec,render,lint,newRun,acceptConcepts,approveConcept,revise,verify,release,manifest};
 });
+
